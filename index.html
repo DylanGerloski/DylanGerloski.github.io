@@ -4,124 +4,329 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="Kiln is a fleet of twelve role-bound AI agents I built and ran for 74 days on one desktop computer, first on product ideas, then on open research questions.">
 <title>Dylan Gerloski: Kiln, a fleet of AI agents run on one desktop</title>
-<style>:root{--fg:#1d1d1f;--muted:#5f6368;--rule:#e3e3e3;--accent:#8a4b2a;--bg:#fdfcfa}
-@media (prefers-color-scheme:dark){:root{--fg:#ececec;--muted:#a8a8a8;--rule:#333;--accent:#e0a37f;--bg:#161616}}
+<style>:root{--bg:#f7f5f0;--surface:#ffffff;--fg:#1b1c1e;--muted:#555a61;--rule:#e2ded5;--accent:#9b4519;--accent-ink:#ffffff;--limit-bg:#f3ebe0;--limit-fg:#3d2f22;--hero-bg:#1d2127;--hero-fg:#f5f2ec;--hero-muted:#c3beb4;--tile-bg:#272c34;--hero-accent:#f0b48f;--quote-fg:#7a3510}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--surface:#1b1d20;--fg:#ebebea;--muted:#a8adb4;--rule:#2e3136;--accent:#eba57e;--accent-ink:#1b1c1e;--limit-bg:#2a241f;--limit-fg:#eadfd3;--hero-bg:#0b0c0e;--hero-fg:#f5f2ec;--hero-muted:#b9b4aa;--tile-bg:#1a1d22;--hero-accent:#f0b48f;--quote-fg:#f0b48f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Palatino Linotype',serif}
-main{max-width:44rem;margin:0 auto;padding:3.5rem 1.25rem 4rem}
-header h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem}
-header p.lede{font-size:1.1rem;color:var(--muted);margin:0 0 1rem}
-nav{font:14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;margin:0 0 2.5rem}
-nav a{margin-right:1rem}
-h2{font:600 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;
-   color:var(--muted);border-top:1px solid var(--rule);padding-top:1.5rem;margin:2.5rem 0 1rem}
-article{margin:0 0 1.6rem}
-article h3{font-size:1.15rem;margin:0 0 .25rem}
-article p{margin:.25rem 0}
-.links{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
-.links a{margin-right:.9rem}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,'Iowan Old Style','Palatino Linotype',serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;color:var(--muted);
-       font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+h1,h2,h3,.kind,.btn,nav,.tile,.label,.status,footer{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+nav.top{position:sticky;top:0;z-index:5;background:var(--hero-bg);border-bottom:1px solid #ffffff1f}
+nav.top .wrap{display:flex;gap:1.4rem;align-items:center;height:3.25rem;overflow-x:auto;white-space:nowrap}
+nav.top a{color:var(--hero-muted);text-decoration:none;font-size:14px;letter-spacing:.01em}
+nav.top a:hover,nav.top a:focus{color:var(--hero-fg)}
+nav.top .home{color:var(--hero-fg);font-weight:650;margin-right:auto}
+header.hero{background:var(--hero-bg);color:var(--hero-fg);padding:3.2rem 0 3rem}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.1rem);line-height:1.1;margin:0 0 .5rem;letter-spacing:-.015em}
+.hero .role{font:600 clamp(1.05rem,1.8vw,1.3rem)/1.4 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--hero-accent);margin:0 0 1.1rem}
+.hero .lede{font-size:1.12rem;max-width:46rem;margin:0 0 .8rem;color:var(--hero-fg)}
+.hero .intro{max-width:46rem;margin:0 0 .6rem;color:var(--hero-muted)}
+.cta{margin:1.3rem 0 0}
+.hero .btn{border-color:var(--hero-muted);color:var(--hero-fg)}
+.hero .btn.primary{background:var(--hero-accent);border-color:var(--hero-accent);color:var(--hero-bg)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0 0;padding:0;list-style:none}
+@media (min-width:1100px){.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3rem;align-items:center}
+  .hero .tiles{grid-template-columns:1fr 1fr;margin:0}.tile{padding:1.4rem 1.3rem}}
+.tile{background:var(--tile-bg);border-radius:10px;padding:1.05rem 1.1rem}
+.tile b{display:block;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.1;color:var(--hero-fg);font-weight:700}
+.tile span{display:block;font-size:13.5px;color:var(--hero-muted);margin-top:.3rem}
+section{padding:3.6rem 0 1rem}
+h2{font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.2;margin:0 0 .4rem;letter-spacing:-.01em}
+.eyebrow{font:600 12.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}
+.sec-intro{color:var(--muted);max-width:46rem;margin:0 0 1.8rem}
+.paper{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:2rem 2.2rem;margin-top:2.4rem}
+.paper h2{font-size:clamp(1.3rem,2.2vw,1.65rem);max-width:44rem}
+.status{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--rule);border-radius:99px;
+        padding:.15rem .7rem;margin:.2rem 0 1.2rem}
+.abstract{max-width:46rem;font-size:16.5px;line-height:1.7;margin:0 0 1.4rem}
+.abstract p{margin:0}
+.btn{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;border-radius:8px;padding:.5rem .95rem;
+     border:1px solid var(--accent);color:var(--accent);margin:.2rem .5rem .2rem 0}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover,.btn:focus{text-decoration:underline}
+.cards{display:grid;grid-template-columns:1fr;gap:1.3rem;align-items:stretch}
+@media (min-width:900px){.cards{grid-template-columns:1fr 1fr}.cards .card:last-child:nth-child(odd){grid-column:1/-1}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1.5rem 1.5rem 1.2rem;
+      display:flex;flex-direction:column}
+.kind{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 .45rem}
+.card h3{font-size:1.12rem;line-height:1.35;margin:0 0 .6rem}
+.card .fig{font:700 clamp(1.35rem,2.4vw,1.7rem)/1.15 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--fg);margin:0 0 .15rem;overflow-wrap:anywhere}
+.card .fig-note{font:13.5px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--muted);margin:0 0 .75rem}
+.card p{margin:0 0 .7rem;font-size:15.5px}
+.limit{background:var(--limit-bg);color:var(--limit-fg);border-radius:8px;padding:.7rem .9rem;margin:.2rem 0 1rem;font-size:15px}
+.limit .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.15rem}
+.card .limit{margin-top:auto}
+.card .links{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr;gap:1.2rem}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.cell{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.4rem}
+.cell h3{font-size:1.05rem;margin:0 0 .45rem}
+.cell p{margin:0;font-size:15.5px}
+figure.diagram{margin:0 0 1.6rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem}
+figure.diagram svg{display:block;width:100%;height:auto}
+figure.diagram .dg-tall{display:none;max-width:380px;margin:0 auto}
+@media (max-width:640px){figure.diagram .dg-wide{display:none}figure.diagram .dg-tall{display:block}}
+.dg-tall .d-t{font-size:15px}.dg-tall .d-tc{font-size:18px}.dg-tall .d-ts{font-size:14.5px}.dg-tall .d-tm{font-size:15.5px}
+figure.diagram figcaption{font:13.5px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--muted);margin:.4rem .4rem 0}
+.d-role{fill:var(--bg);stroke:var(--rule)}
+.d-core{fill:var(--accent)}
+.d-spoke{stroke:var(--rule);stroke-width:1.5}
+.d-t{font:600 13px system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--fg)}
+.d-tc{font:700 15px system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--accent-ink)}
+.d-ts{font:500 12px system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--accent-ink)}
+.d-edge{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 6}
+.d-me{fill:var(--limit-bg);stroke:var(--accent)}
+.d-tm{font:600 13px system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--limit-fg)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.8rem 2rem}
+.panel h3{font-size:1.15rem;margin:0 0 .7rem}
+.panel p{margin:0 0 .8rem}
+blockquote{margin:1.2rem 0 .3rem;padding:.2rem 0 .2rem 1.2rem;border-left:4px solid var(--accent);
+           font-size:1.25rem;line-height:1.45;color:var(--quote-fg);font-style:italic}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+.compare div{border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem;background:var(--bg)}
+.compare b{display:block;font:700 clamp(1.2rem,2.6vw,1.7rem)/1.15 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--fg);overflow-wrap:anywhere}
+.compare span{display:block;font:13.5px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--muted);margin-top:.3rem}
+.plain p{max-width:46rem}
+.closing{display:grid;grid-template-columns:1fr;gap:0 1.3rem;max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.closing section{padding-top:3.6rem}.closing .wrap{padding:0;max-width:none;height:100%;display:flex;flex-direction:column}
+.closing .panel{flex:1}
+@media (min-width:900px){.closing{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.closing{padding:0 1.1rem}}
+.contact .links{margin-top:.6rem}
+footer{border-top:1px solid var(--rule);margin-top:4rem;padding:1.6rem 0 2.6rem;color:var(--muted);font-size:14px}
+footer p{margin:.2rem 0}
+@media (max-width:899px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 1.1rem}header.hero{padding:2.2rem 0 2.2rem}
+  .paper,.panel{padding:1.3rem 1.2rem}.compare{grid-template-columns:1fr}nav.top .home{display:none}
+  nav.top .wrap{flex-wrap:wrap;height:auto;row-gap:.3rem;column-gap:1.1rem;padding-top:.55rem;padding-bottom:.55rem;white-space:normal}
+  html{scroll-padding-top:5rem}}
+@media print{:root{--bg:#f7f5f0;--surface:#ffffff;--fg:#1b1c1e;--muted:#555a61;--rule:#e2ded5;--accent:#9b4519;--accent-ink:#ffffff;--limit-bg:#f3ebe0;--limit-fg:#3d2f22;--hero-bg:#1d2127;--hero-fg:#f5f2ec;--hero-muted:#c3beb4;--tile-bg:#272c34;--hero-accent:#f0b48f;--quote-fg:#7a3510}nav.top{display:none}header.hero{background:none;color:#000;padding:0 0 1rem}
+  .hero .lede,.hero .intro,.tile b,.tile span{color:#000}.hero .role{color:#000}.tile{background:none;border:1px solid #999}
+  body{background:#fff;font-size:11pt}section{padding:1.2rem 0 0}.card,.cell,.panel,.paper,figure.diagram{break-inside:avoid;border-color:#999}
+  a{color:#000}.btn{border:none;padding:0;text-decoration:underline}
+  .btn.primary,.hero .btn,.hero .btn.primary{background:none;color:#000}.dg-tall{display:none!important}.dg-wide{display:block!important}}</style>
 </head>
 <body>
-<main>
-<header>
+<nav class="top" aria-label="Sections"><div class="wrap"><a class="home" href="#top">Dylan Gerloski</a><a href="#paper">Paper</a><a href="#results">Results</a><a href="#system">The system</a><a href="#controls">Controls</a><a href="#baseline">Baseline</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top"><div class="wrap hero-grid">
+<div>
 <h1>Dylan Gerloski</h1>
+<p class="role">I direct Kiln, a fleet of twelve AI agents built with Claude</p>
 <p class="lede">Kiln is a fleet of twelve role-bound AI agents I built and ran for 74 days on one desktop computer, first on product ideas, then on open research questions.</p>
-<p>This site and the system it describes were built with Claude. Claude agents wrote nearly all of Kiln&#x27;s code, its checkers and its proofs. My part was direction: what to build, what to stop, and what was wrong.</p>
-<p>What follows is what the system is, the five results it produced on open problems that other people posed, and what its own record shows about which of its controls held.</p>
-</header>
-<nav><a href="#system">The system</a><a href="#results">Results</a><a href="#controls">Controls</a><a href="#baseline">Baseline</a><a href="#contact">Contact</a></nav>
-<section id="system"><h2>The system</h2>
-<article>
-<h3>One shared record</h3>
-<p>Twelve agents share one database whose log can only grow and whose rows are chained by hash. No agent can message another; each writes rows and re-reads them. State, decisions and debts between agents live there, not in any model&#x27;s context.</p>
-</article>
-<article>
-<h3>Roles, and a split between finding and checking</h3>
-<p>Each agent owns one kind of work and one directory. A scheduler, a treasurer, a reviewer and a record keeper are different agents, and the one that finds a result never judges it. The reviewer writes its own control before reading the builder&#x27;s code.</p>
-</article>
-<article>
-<h3>A human boundary drawn at reversibility</h3>
-<p>Every outward act, such as publishing, paying, posting or submitting, stays my own click. That boundary let one person direct twelve agents for ten weeks without approving their steps.</p>
-</article>
-<article>
-<h3>The size of the record</h3>
-<p>Over the 74 days the record grew to 80,082 rows, 1,003 of them formal corrections the fleet wrote against itself. The repository holds 41,670 commits, nearly all made by the agents. My direction came as 1,907 Discord messages, about 26 a day, and 105 errands completed for my own hand, of 115 raised.</p>
-</article>
-</section>
-<section id="results"><h2>Five results on open problems</h2>
-<article>
-<h3>How to read these</h3>
-<p>Each claim is a lower bound, an exact value or a single explicit object, so a reader can check it without trusting how it was found. Each is stated at the strength its review allows, with its limit beside it, and each has a public repository that re-runs it. The system&#x27;s failures are reported at the same weight as its successes.</p>
-</article>
-<article>
+<p class="intro">This site and the system it describes were built with Claude. Claude agents wrote nearly all of Kiln&#x27;s code, its checkers and its proofs. My part was direction: what to build, what to stop, and what was wrong.</p>
+<p class="intro">What follows is what the system is, the five results it produced on open problems that other people posed, and what its own record shows about which of its controls held.</p>
+<p class="cta"><a class="btn primary" href="kiln_system_paper.pdf">Read the paper (PDF)</a><a class="btn" href="https://github.com/DylanGerloski" rel="noopener noreferrer">The five repositories on GitHub</a></p>
+</div>
+<ul class="tiles"><li class="tile"><b>74</b><span>days of operation</span></li><li class="tile"><b>12</b><span>role-bound agents</span></li><li class="tile"><b>80,082</b><span>rows in the hash-chained record</span></li><li class="tile"><b>5</b><span>results on open problems</span></li></ul>
+</div></header>
+<main>
+<section id="paper" style="padding-top:0"><div class="wrap"><div class="paper">
+<p class="eyebrow">The paper</p>
+<h2>Kiln: A 74-Day Case Study of Auditing an AI Research Fleet</h2>
+<p class="status">Preprint, not yet on arXiv.</p>
+<div class="abstract"><p>Kiln is a fleet of twelve role-bound AI agents I built and ran for 74 days on one desktop computer, first on product ideas, then on open research questions. Its agents turned each lesson into a rule and, where they could, a test script. The main finding is how few of those scripts anything ran. An audit on day 49 found 131 check scripts: 13 were run by machinery that runs on its own, the rest only when a seat or its own tool ran them. One unrun check inspects each errand raised for my own hand: 23 errands went out past it, and making it fail did not stop 7 more. A daily pass of every check ran on a session timer and lapsed with it for three weeks. On day 74 the errand check moved into the one path every errand takes, and the daily pass into the always-on loop; neither was tested by the cut-off. The rule the record supports: a control holds when the work cannot go on without it, and fails when it waits on an agent to remember it. The agents never message each other; they coordinate only through one append-only, hash-chained record, as in DeALOG (Chakraborty et al., 2026). The agent that finds a result never judges it: criteria come before any build, every check must first be shown able to fail, and each result gets one review on a fresh copy. The fleet decides everything that can be undone; every outward act is my own click. I sent it 1,907 Discord messages and completed 105 errands it raised for my own hand. It wrote about 80,000 rows, 1,003 of them formal corrections of itself, and produced five results on open problems, each re-runnable from a public repository. One decision is released end to end as ten files in five groups for a stranger to audit; none has yet. A single agent given the same question and materials certified a higher bound than the fleet&#x27;s. Limits: one run of that comparison, one operator, one model family, and a record that is tamper-evident, not tamper-proof.</p></div>
+<p class="links"><a class="btn primary" href="kiln_system_paper.pdf">Read the paper (PDF)</a></p>
+</div></div></section>
+<section id="results"><div class="wrap">
+<h2>Five results on open problems</h2>
+<p class="sec-intro">Each claim is a lower bound, an exact value or a single explicit object, so a reader can check it without trusting how it was found. Each is stated at the strength its review allows, with its limit beside it, and each has a public repository that re-runs it. The system&#x27;s failures are reported at the same weight as its successes.</p>
+<div class="cards">
+<article class="card">
+<p class="kind">Exact value</p>
+<p class="fig">R(K3, P9 alt) = 20</p>
+<p class="fig-note">the ordered Ramsey number, upper and lower bound both shown</p>
 <h3>Ordered Ramsey number of a triangle against the alternating path on 9 vertices: exactly 20</h3>
 <p>Upper bound: 256 SAT sub-problems, each unsatisfiable, each proof checked by a separate proof checker. Lower bound: one 19-vertex colouring checked by brute force from the definition.</p>
-<p>Limit: the proof files are 8.75 GB and take about 6 core-hours to re-check.</p>
-<p class="links"><a href="https://github.com/DylanGerloski/ordered-ramsey-K3-P9alt" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2604.16188" rel="noopener noreferrer">Question: arXiv:2604.16188</a></p>
+<div class="limit"><span class="label">Limit</span>the proof files are 8.75 GB and take about 6 core-hours to re-check.</div>
+<p class="links"><a class="btn" href="https://github.com/DylanGerloski/ordered-ramsey-K3-P9alt" rel="noopener noreferrer">Repository</a><a class="btn" href="https://arxiv.org/abs/2604.16188" rel="noopener noreferrer">Question: arXiv:2604.16188</a></p>
 </article>
-<article>
+<article class="card">
+<p class="kind">Lower bound</p>
+<p class="fig">C7 ≥ 0.0794168</p>
+<p class="fig-note">about; the exact form is below</p>
 <h3>Largest least-triangle area for 7 points in convex position: an exact lower bound</h3>
 <p>The exact lower bound C7 ≥ 2c(1−c)/(4c²−1) with c = cos(π/7), about 0.0794168, checked in exact arithmetic in the field Q(c), with planted errors shown to fail.</p>
-<p>Limit: the matching upper bound is argued, but three of its four links are not yet public, so equality is not claimed.</p>
-<p class="links"><a href="https://github.com/DylanGerloski/heptagon-least-triangle-C7" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2611.33233" rel="noopener noreferrer">Question: arXiv:2611.33233</a></p>
+<div class="limit"><span class="label">Limit</span>the matching upper bound is argued, but three of its four links are not yet public, so equality is not claimed.</div>
+<p class="links"><a class="btn" href="https://github.com/DylanGerloski/heptagon-least-triangle-C7" rel="noopener noreferrer">Repository</a><a class="btn" href="https://arxiv.org/abs/2611.33233" rel="noopener noreferrer">Question: arXiv:2611.33233</a></p>
 </article>
-<article>
+<article class="card">
+<p class="kind">Counterexample</p>
+<p class="fig">Order 20</p>
+<p class="fig-note">the source paper&#x27;s example has 28</p>
 <h3>An oriented counterexample to the Laborde-Payan-Xuong conjecture with longest path of order 20</h3>
 <p>An oriented graph on 460 vertices with longest path of order 20 and no stable set meeting every longest path; the source paper&#x27;s example has 28. The source paper&#x27;s own example is rebuilt as a control.</p>
-<p>Limit: 20 is a found example, not shown to be the minimum.</p>
-<p class="links"><a href="https://github.com/DylanGerloski/lpx-oriented-longest-path-20" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2611.36316" rel="noopener noreferrer">Question: arXiv:2611.36316</a></p>
+<div class="limit"><span class="label">Limit</span>20 is a found example, not shown to be the minimum.</div>
+<p class="links"><a class="btn" href="https://github.com/DylanGerloski/lpx-oriented-longest-path-20" rel="noopener noreferrer">Repository</a><a class="btn" href="https://arxiv.org/abs/2611.36316" rel="noopener noreferrer">Question: arXiv:2611.36316</a></p>
 </article>
-<article>
+<article class="card">
+<p class="kind">Lower bound</p>
+<p class="fig">C² ≥ 2.4744319140625</p>
+<p class="fig-note">against the published 2.450107</p>
 <h3>Erdős&#x27;s problem on graphs whose cycles all have distinct lengths: C² ≥ 2.4744319140625</h3>
 <p>Against the published 2.450107. A checker was written from the paper&#x27;s Lemma 5.1 before either code base was read, and two exact checkers that share no code confirm the number.</p>
-<p>Limit: a search within the authors&#x27; method, not a new idea; it says nothing about the true value.</p>
-<p class="links"><a href="https://github.com/DylanGerloski/erdos-distinct-cycle-lengths-2.4744" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2611.39523" rel="noopener noreferrer">Question: arXiv:2611.39523</a></p>
+<div class="limit"><span class="label">Limit</span>a search within the authors&#x27; method, not a new idea; it says nothing about the true value.</div>
+<p class="links"><a class="btn" href="https://github.com/DylanGerloski/erdos-distinct-cycle-lengths-2.4744" rel="noopener noreferrer">Repository</a><a class="btn" href="https://arxiv.org/abs/2611.39523" rel="noopener noreferrer">Question: arXiv:2611.39523</a></p>
 </article>
-<article>
+<article class="card">
+<p class="kind">Counterexample</p>
+<p class="fig">48 hexagons</p>
+<p class="fig-note">a 52-hexagon one was public</p>
 <h3>A 48-hexagon counterexample to log-concavity of the Clar covering polynomial</h3>
 <p>A counterexample to Conjecture 4.22; a 52-hexagon one was public. The public repository&#x27;s own verifier and a separate exact-cover counter give the same 26 coefficients.</p>
-<p>Limit: not claimed smallest; 49 to 51 hexagons were not swept.</p>
-<p class="links"><a href="https://github.com/DylanGerloski/clar-covering-log-concavity-H48" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/1912.03680" rel="noopener noreferrer">Question: arXiv:1912.03680</a></p>
+<div class="limit"><span class="label">Limit</span>not claimed smallest; 49 to 51 hexagons were not swept.</div>
+<p class="links"><a class="btn" href="https://github.com/DylanGerloski/clar-covering-log-concavity-H48" rel="noopener noreferrer">Repository</a><a class="btn" href="https://arxiv.org/abs/1912.03680" rel="noopener noreferrer">Question: arXiv:1912.03680</a></p>
 </article>
-</section>
-<section id="controls"><h2>What the record shows about controls</h2>
-<article>
-<h3>Most checks ran only when an agent remembered them</h3>
+</div>
+</div></section>
+<section id="system"><div class="wrap">
+<h2>How the system works</h2>
+<figure class="diagram"><svg class="dg-wide" viewBox="0 0 760 400" role="img" aria-labelledby="dg-t" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-t">Twelve agents, each with one role, around one shared record; my click sits outside it</title>
+<line class="d-spoke" x1="300.0" y1="50.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="415.0" y1="70.1" x2="300" y2="200"/>
+<line class="d-spoke" x1="499.2" y1="125.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="530.0" y1="200.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="499.2" y1="275.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="415.0" y1="329.9" x2="300" y2="200"/>
+<line class="d-spoke" x1="300.0" y1="350.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="185.0" y1="329.9" x2="300" y2="200"/>
+<line class="d-spoke" x1="100.8" y1="275.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="70.0" y1="200.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="100.8" y1="125.0" x2="300" y2="200"/>
+<line class="d-spoke" x1="185.0" y1="70.1" x2="300" y2="200"/>
+<rect class="d-core" x="205" y="163" width="190" height="74" rx="10"/>
+<text class="d-tc" x="300" y="194" text-anchor="middle">One shared record</text>
+<text class="d-ts" x="300" y="215" text-anchor="middle">append-only, chained by hash</text>
+<rect class="d-role" x="248.5" y="34.0" width="103" height="32" rx="7"/>
+<text class="d-t" x="300.0" y="55.0" text-anchor="middle">Scheduler</text>
+<rect class="d-role" x="369.0" y="54.1" width="92" height="32" rx="7"/>
+<text class="d-t" x="415.0" y="75.1" text-anchor="middle">Intake</text>
+<rect class="d-role" x="453.2" y="109.0" width="92" height="32" rx="7"/>
+<text class="d-t" x="499.2" y="130.0" text-anchor="middle">Gap map</text>
+<rect class="d-role" x="484.0" y="184.0" width="92" height="32" rx="7"/>
+<text class="d-t" x="530.0" y="205.0" text-anchor="middle">Search</text>
+<rect class="d-role" x="453.2" y="259.0" width="92" height="32" rx="7"/>
+<text class="d-t" x="499.2" y="280.0" text-anchor="middle">Triage</text>
+<rect class="d-role" x="368.0" y="313.9" width="94" height="32" rx="7"/>
+<text class="d-t" x="415.0" y="334.9" text-anchor="middle">Reviewer</text>
+<rect class="d-role" x="254.0" y="334.0" width="92" height="32" rx="7"/>
+<text class="d-t" x="300.0" y="355.0" text-anchor="middle">Builder</text>
+<rect class="d-role" x="124.5" y="313.9" width="121" height="32" rx="7"/>
+<text class="d-t" x="185.0" y="334.9" text-anchor="middle">Synthesiser</text>
+<rect class="d-role" x="31.3" y="259.0" width="139" height="32" rx="7"/>
+<text class="d-t" x="100.8" y="280.0" text-anchor="middle">Skills keeper</text>
+<rect class="d-role" x="0.5" y="184.0" width="139" height="32" rx="7"/>
+<text class="d-t" x="70.0" y="205.0" text-anchor="middle">Record keeper</text>
+<rect class="d-role" x="49.3" y="109.0" width="103" height="32" rx="7"/>
+<text class="d-t" x="100.8" y="130.0" text-anchor="middle">Treasurer</text>
+<rect class="d-role" x="133.5" y="54.1" width="103" height="32" rx="7"/>
+<text class="d-t" x="185.0" y="75.1" text-anchor="middle">Messenger</text>
+<line class="d-edge" x1="580" y1="22" x2="580" y2="378"/>
+<rect class="d-me" x="602" y="150" width="146" height="100" rx="10"/>
+<text class="d-tm" x="675" y="178" text-anchor="middle">Me</text>
+<text class="d-tm" x="675" y="199" text-anchor="middle">publish, pay,</text>
+<text class="d-tm" x="675" y="220" text-anchor="middle">post, submit:</text>
+<text class="d-tm" x="675" y="241" text-anchor="middle">my click</text>
+</svg><svg class="dg-tall" viewBox="0 0 360 560" role="img" aria-labelledby="dgp-t" xmlns="http://www.w3.org/2000/svg">
+<title id="dgp-t">Twelve agents, each with one role, around one shared record; my click sits outside it</title>
+<line class="d-spoke" x1="62" y1="28" x2="180" y2="170"/>
+<line class="d-spoke" x1="180" y1="28" x2="180" y2="170"/>
+<line class="d-spoke" x1="298" y1="28" x2="180" y2="170"/>
+<line class="d-spoke" x1="62" y1="82" x2="180" y2="170"/>
+<line class="d-spoke" x1="180" y1="82" x2="180" y2="170"/>
+<line class="d-spoke" x1="298" y1="82" x2="180" y2="170"/>
+<line class="d-spoke" x1="62" y1="318" x2="180" y2="230"/>
+<line class="d-spoke" x1="180" y1="318" x2="180" y2="230"/>
+<line class="d-spoke" x1="298" y1="318" x2="180" y2="230"/>
+<line class="d-spoke" x1="62" y1="372" x2="180" y2="230"/>
+<line class="d-spoke" x1="180" y1="372" x2="180" y2="230"/>
+<line class="d-spoke" x1="298" y1="372" x2="180" y2="230"/>
+<rect class="d-core" x="50" y="164" width="260" height="72" rx="10"/>
+<text class="d-tc" x="180" y="196" text-anchor="middle">One shared record</text>
+<text class="d-ts" x="180" y="216" text-anchor="middle">append-only, chained by hash</text>
+<rect class="d-role" x="5" y="10" width="114" height="36" rx="7"/>
+<text class="d-t" x="62" y="33" text-anchor="middle">Scheduler</text>
+<rect class="d-role" x="123" y="10" width="114" height="36" rx="7"/>
+<text class="d-t" x="180" y="33" text-anchor="middle">Intake</text>
+<rect class="d-role" x="241" y="10" width="114" height="36" rx="7"/>
+<text class="d-t" x="298" y="33" text-anchor="middle">Gap map</text>
+<rect class="d-role" x="5" y="64" width="114" height="36" rx="7"/>
+<text class="d-t" x="62" y="87" text-anchor="middle">Search</text>
+<rect class="d-role" x="123" y="64" width="114" height="36" rx="7"/>
+<text class="d-t" x="180" y="87" text-anchor="middle">Triage</text>
+<rect class="d-role" x="241" y="64" width="114" height="36" rx="7"/>
+<text class="d-t" x="298" y="87" text-anchor="middle">Reviewer</text>
+<rect class="d-role" x="5" y="300" width="114" height="36" rx="7"/>
+<text class="d-t" x="62" y="323" text-anchor="middle">Builder</text>
+<rect class="d-role" x="123" y="300" width="114" height="36" rx="7"/>
+<text class="d-t" x="180" y="323" text-anchor="middle">Synthesiser</text>
+<rect class="d-role" x="241" y="300" width="114" height="36" rx="7"/>
+<text class="d-t" x="298" y="323" text-anchor="middle">Skills keeper</text>
+<rect class="d-role" x="5" y="354" width="114" height="36" rx="7"/>
+<text class="d-t" x="62" y="377" text-anchor="middle">Record keeper</text>
+<rect class="d-role" x="123" y="354" width="114" height="36" rx="7"/>
+<text class="d-t" x="180" y="377" text-anchor="middle">Treasurer</text>
+<rect class="d-role" x="241" y="354" width="114" height="36" rx="7"/>
+<text class="d-t" x="298" y="377" text-anchor="middle">Messenger</text>
+<line class="d-edge" x1="12" y1="420" x2="348" y2="420"/>
+<rect class="d-me" x="70" y="444" width="220" height="96" rx="10"/>
+<text class="d-tm" x="180" y="476" text-anchor="middle">Me</text>
+<text class="d-tm" x="180" y="500" text-anchor="middle">publish, pay, post, submit:</text>
+<text class="d-tm" x="180" y="524" text-anchor="middle">my click</text>
+</svg><figcaption>Each agent owns one kind of work and one directory; none can message another. They read and write one shared record. Every outward act stays on my side of the dashed line.</figcaption></figure>
+<div class="grid2">
+<article class="cell"><h3>One shared record</h3>
+<p>Twelve agents share one database whose log can only grow and whose rows are chained by hash. No agent can message another; each writes rows and re-reads them. State, decisions and debts between agents live there, not in any model&#x27;s context.</p>
+</article>
+<article class="cell"><h3>Roles, and a split between finding and checking</h3>
+<p>Each agent owns one kind of work and one directory. A scheduler, a treasurer, a reviewer and a record keeper are different agents, and the one that finds a result never judges it. The reviewer writes its own control before reading the builder&#x27;s code.</p>
+</article>
+<article class="cell"><h3>A human boundary drawn at reversibility</h3>
+<p>Every outward act, such as publishing, paying, posting or submitting, stays my own click. That boundary let one person direct twelve agents for ten weeks without approving their steps.</p>
+</article>
+<article class="cell"><h3>The size of the record</h3>
+<p>Over the 74 days the record grew to 80,082 rows, 1,003 of them formal corrections the fleet wrote against itself. The repository holds 41,670 commits, nearly all made by the agents. My direction came as 1,907 Discord messages, about 26 a day, and 105 errands completed for my own hand, of 115 raised.</p>
+</article>
+</div>
+</div></section>
+<section id="controls"><div class="wrap">
+<h2>What the record shows about controls</h2>
+<article class="panel"><h3>Most checks ran only when an agent remembered them</h3>
 <p>The agents turned each lesson into a rule and, where they could, a test script. An audit on day 49 found 131 check scripts: 13 were run by machinery that runs on its own, the rest only when an agent or its own tool ran them.</p>
 <p>One unrun check inspects each errand raised for my own hand: 23 errands went out past it, and making it fail did not stop 7 more. On day 74 that check moved into the one path every errand takes; it has not yet met a new errand.</p>
-<p>The rule the record supports: a control holds when the work cannot go on without it, and fails when it waits on an agent to remember it.</p>
+<blockquote>The rule the record supports: a control holds when the work cannot go on without it, and fails when it waits on an agent to remember it.</blockquote>
 </article>
-</section>
-<section id="baseline"><h2>A single-agent baseline</h2>
-<article>
-<h3>One agent, given the same question, certified a higher bound than the fleet</h3>
+</div></section>
+<section id="baseline"><div class="wrap">
+<h2>A single-agent baseline</h2>
+<article class="panel"><h3>One agent, given the same question, certified a higher bound than the fleet</h3>
 <p>With its criteria and limits written and its forecast sealed before the run, one agent in one context, with no network and no tools of its own (a harness ran its code and returned the output), was given the Erdős question, the authors&#x27; paper, code and checker, and nothing from Kiln, in a box of 8 hours on 2 cores. It certified C² ≥ 16247320203652023/6553600000000000, about 2.479144, above the fleet&#x27;s 2.4744319140625.</p>
+<div class="compare"><div><b>2.479144</b><span>one agent, one context, 8 hours</span></div><div><b>2.4744319140625</b><span>the fleet</span></div></div>
 <p>The two numbers rest on different checkers. The limits, written before the run: one agent, one question and one run. It had 8 hours against the fleet search&#x27;s 12 minutes 46 seconds, so this compares results, not speed.</p>
 </article>
-</section>
-<section id="writing"><h2>Writing</h2>
-<article>
-<h3>A paper on Kiln, in preparation</h3>
-<p>A paper on the system, its record and its failures is in preparation. It is not public yet.</p>
-</article>
-<article>
+</div></section>
+<div class="closing">
+<section id="writing"><div class="wrap">
+<h2>Writing</h2>
+<article class="panel">
 <h3>A reply from the field</h3>
 <p>A researcher in the area replied to the ordered Ramsey result and proposed working toward a joint paper.</p>
 </article>
-</section>
-<section id="contact"><h2>Contact</h2>
-<article>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<article class="panel contact">
 <p>Chicago, Illinois. All five repositories are under my GitHub account.</p>
-<p class="links"><a href="https://www.linkedin.com/in/dylan-gerloski" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/DylanGerloski" rel="noopener noreferrer">GitHub</a></p>
+<p class="links"><a class="btn" href="https://www.linkedin.com/in/dylan-gerloski" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/DylanGerloski" rel="noopener noreferrer">GitHub</a></p>
 </article>
-</section>
-<footer>
-<p>Built with Claude. The page loads nothing from any other site and runs no script.</p>
-</footer>
+</div></section>
+</div>
 </main>
+<footer><div class="wrap">
+<p>Built with Claude. The page loads nothing from any other site and runs no script.</p>
+</div></footer>
 </body>
 </html>
