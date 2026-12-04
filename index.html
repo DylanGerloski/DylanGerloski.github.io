@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Dylan Gerloski: Kiln, a fleet of AI agents run on one desktop</title>
+<style>:root{--fg:#1d1d1f;--muted:#5f6368;--rule:#e3e3e3;--accent:#8a4b2a;--bg:#fdfcfa}
+@media (prefers-color-scheme:dark){:root{--fg:#ececec;--muted:#a8a8a8;--rule:#333;--accent:#e0a37f;--bg:#161616}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,'Iowan Old Style','Palatino Linotype',serif}
+main{max-width:44rem;margin:0 auto;padding:3.5rem 1.25rem 4rem}
+header h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem}
+header p.lede{font-size:1.1rem;color:var(--muted);margin:0 0 1rem}
+nav{font:14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;margin:0 0 2.5rem}
+nav a{margin-right:1rem}
+h2{font:600 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+   color:var(--muted);border-top:1px solid var(--rule);padding-top:1.5rem;margin:2.5rem 0 1rem}
+article{margin:0 0 1.6rem}
+article h3{font-size:1.15rem;margin:0 0 .25rem}
+article p{margin:.25rem 0}
+.links{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+.links a{margin-right:.9rem}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;color:var(--muted);
+       font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Dylan Gerloski</h1>
+<p class="lede">Kiln is a fleet of twelve role-bound AI agents I built and ran for 74 days on one desktop computer, first on product ideas, then on open research questions.</p>
+<p>This site and the system it describes were built with Claude. Claude agents wrote nearly all of Kiln&#x27;s code, its checkers and its proofs. My part was direction: what to build, what to stop, and what was wrong.</p>
+<p>What follows is what the system is, the five results it produced on open problems that other people posed, and what its own record shows about which of its controls held.</p>
+</header>
+<nav><a href="#system">The system</a><a href="#results">Results</a><a href="#controls">Controls</a><a href="#baseline">Baseline</a><a href="#contact">Contact</a></nav>
+<section id="system"><h2>The system</h2>
+<article>
+<h3>One shared record</h3>
+<p>Twelve agents share one database whose log can only grow and whose rows are chained by hash. No agent can message another; each writes rows and re-reads them. State, decisions and debts between agents live there, not in any model&#x27;s context.</p>
+</article>
+<article>
+<h3>Roles, and a split between finding and checking</h3>
+<p>Each agent owns one kind of work and one directory. A scheduler, a treasurer, a reviewer and a record keeper are different agents, and the one that finds a result never judges it. The reviewer writes its own control before reading the builder&#x27;s code.</p>
+</article>
+<article>
+<h3>A human boundary drawn at reversibility</h3>
+<p>Every outward act, such as publishing, paying, posting or submitting, stays my own click. That boundary let one person direct twelve agents for ten weeks without approving their steps.</p>
+</article>
+<article>
+<h3>The size of the record</h3>
+<p>Over the 74 days the record grew to 80,082 rows, 1,003 of them formal corrections the fleet wrote against itself. The repository holds 41,670 commits, nearly all made by the agents. My direction came as 1,907 Discord messages, about 26 a day, and 105 errands completed for my own hand, of 115 raised.</p>
+</article>
+</section>
+<section id="results"><h2>Five results on open problems</h2>
+<article>
+<h3>How to read these</h3>
+<p>Each claim is a lower bound, an exact value or a single explicit object, so a reader can check it without trusting how it was found. Each is stated at the strength its review allows, with its limit beside it, and each has a public repository that re-runs it. The system&#x27;s failures are reported at the same weight as its successes.</p>
+</article>
+<article>
+<h3>Ordered Ramsey number of a triangle against the alternating path on 9 vertices: exactly 20</h3>
+<p>Upper bound: 256 SAT sub-problems, each unsatisfiable, each proof checked by a separate proof checker. Lower bound: one 19-vertex colouring checked by brute force from the definition.</p>
+<p>Limit: the proof files are 8.75 GB and take about 6 core-hours to re-check.</p>
+<p class="links"><a href="https://github.com/DylanGerloski/ordered-ramsey-K3-P9alt" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2604.16188" rel="noopener noreferrer">Question: arXiv:2604.16188</a></p>
+</article>
+<article>
+<h3>Largest least-triangle area for 7 points in convex position: an exact lower bound</h3>
+<p>The exact lower bound C7 ≥ 2c(1−c)/(4c²−1) with c = cos(π/7), about 0.0794168, checked in exact arithmetic in the field Q(c), with planted errors shown to fail.</p>
+<p>Limit: the matching upper bound is argued, but three of its four links are not yet public, so equality is not claimed.</p>
+<p class="links"><a href="https://github.com/DylanGerloski/heptagon-least-triangle-C7" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2611.33233" rel="noopener noreferrer">Question: arXiv:2611.33233</a></p>
+</article>
+<article>
+<h3>An oriented counterexample to the Laborde-Payan-Xuong conjecture with longest path of order 20</h3>
+<p>An oriented graph on 460 vertices with longest path of order 20 and no stable set meeting every longest path; the source paper&#x27;s example has 28. The source paper&#x27;s own example is rebuilt as a control.</p>
+<p>Limit: 20 is a found example, not shown to be the minimum.</p>
+<p class="links"><a href="https://github.com/DylanGerloski/lpx-oriented-longest-path-20" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2611.36316" rel="noopener noreferrer">Question: arXiv:2611.36316</a></p>
+</article>
+<article>
+<h3>Erdős&#x27;s problem on graphs whose cycles all have distinct lengths: C² ≥ 2.4744319140625</h3>
+<p>Against the published 2.450107. A checker was written from the paper&#x27;s Lemma 5.1 before either code base was read, and two exact checkers that share no code confirm the number.</p>
+<p>Limit: a search within the authors&#x27; method, not a new idea; it says nothing about the true value.</p>
+<p class="links"><a href="https://github.com/DylanGerloski/erdos-distinct-cycle-lengths-2.4744" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/2611.39523" rel="noopener noreferrer">Question: arXiv:2611.39523</a></p>
+</article>
+<article>
+<h3>A 48-hexagon counterexample to log-concavity of the Clar covering polynomial</h3>
+<p>A counterexample to Conjecture 4.22; a 52-hexagon one was public. The public repository&#x27;s own verifier and a separate exact-cover counter give the same 26 coefficients.</p>
+<p>Limit: not claimed smallest; 49 to 51 hexagons were not swept.</p>
+<p class="links"><a href="https://github.com/DylanGerloski/clar-covering-log-concavity-H48" rel="noopener noreferrer">Repository</a><a href="https://arxiv.org/abs/1912.03680" rel="noopener noreferrer">Question: arXiv:1912.03680</a></p>
+</article>
+</section>
+<section id="controls"><h2>What the record shows about controls</h2>
+<article>
+<h3>Most checks ran only when an agent remembered them</h3>
+<p>The agents turned each lesson into a rule and, where they could, a test script. An audit on day 49 found 131 check scripts: 13 were run by machinery that runs on its own, the rest only when an agent or its own tool ran them.</p>
+<p>One unrun check inspects each errand raised for my own hand: 23 errands went out past it, and making it fail did not stop 7 more. On day 74 that check moved into the one path every errand takes; it has not yet met a new errand.</p>
+<p>The rule the record supports: a control holds when the work cannot go on without it, and fails when it waits on an agent to remember it.</p>
+</article>
+</section>
+<section id="baseline"><h2>A single-agent baseline</h2>
+<article>
+<h3>One agent, given the same question, certified a higher bound than the fleet</h3>
+<p>With its criteria and limits written and its forecast sealed before the run, one agent in one context, with no network and no tools of its own (a harness ran its code and returned the output), was given the Erdős question, the authors&#x27; paper, code and checker, and nothing from Kiln, in a box of 8 hours on 2 cores. It certified C² ≥ 16247320203652023/6553600000000000, about 2.479144, above the fleet&#x27;s 2.4744319140625.</p>
+<p>The two numbers rest on different checkers. The limits, written before the run: one agent, one question and one run. It had 8 hours against the fleet search&#x27;s 12 minutes 46 seconds, so this compares results, not speed.</p>
+</article>
+</section>
+<section id="writing"><h2>Writing</h2>
+<article>
+<h3>A paper on Kiln, in preparation</h3>
+<p>A paper on the system, its record and its failures is in preparation. It is not public yet.</p>
+</article>
+<article>
+<h3>A reply from the field</h3>
+<p>A researcher in the area replied to the ordered Ramsey result and proposed working toward a joint paper.</p>
+</article>
+</section>
+<section id="contact"><h2>Contact</h2>
+<article>
+<p>Chicago, Illinois. All five repositories are under my GitHub account.</p>
+<p class="links"><a href="https://www.linkedin.com/in/dylan-gerloski" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/DylanGerloski" rel="noopener noreferrer">GitHub</a></p>
+</article>
+</section>
+<footer>
+<p>Built with Claude. The page loads nothing from any other site and runs no script.</p>
+</footer>
+</main>
+</body>
+</html>
